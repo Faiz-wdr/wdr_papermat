@@ -5,14 +5,14 @@ import { numberToWordsINR } from '../../utils/invoiceCalculations';
 const styles = StyleSheet.create({
   page: {
     size: 'A4',
-    paddingTop: 10,
-    paddingBottom: 16,
+    paddingTop: 14,
+    paddingBottom: 28,
     paddingHorizontal: 24,
     fontFamily: 'Helvetica',
     fontSize: 9,
     color: '#000000',
     backgroundColor: '#FFFFFF',
-    lineHeight: 1.05,
+    lineHeight: 1.15,
   },
   container: {
     borderWidth: 1,
@@ -132,15 +132,15 @@ const styles = StyleSheet.create({
     borderBottomWidth: 0.5,
     borderColor: '#000000',
     alignItems: 'stretch',
-    minHeight: 12,
-    lineHeight: 1.0,
+    minHeight: 32,
+    lineHeight: 1.15,
   },
   // Table Cell Base & Column Widths
   cellBase: {
     justifyContent: 'center',
     borderRightWidth: 0.5,
     borderColor: '#000000',
-    paddingVertical: 0.5,
+    paddingVertical: 3,
   },
   colNo: { width: '4%', alignItems: 'center', paddingHorizontal: 1 },
   colDesc: { flex: 1, alignItems: 'flex-start', paddingHorizontal: 4 },
@@ -257,13 +257,14 @@ const styles = StyleSheet.create({
   },
   pageFooter: {
     position: 'absolute',
-    bottom: 6,
+    bottom: 10,
     left: 24,
     right: 24,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    fontSize: 8,
-    color: '#6B7280',
+    alignItems: 'center',
+    fontSize: 8.5,
+    color: '#4B5563',
   },
 });
 
@@ -602,7 +603,7 @@ export function InvoicePDFDocument({ invoice, items = [], businessSettings = {} 
         <View style={styles.pageFooter} fixed>
           <Text>{businessSettings?.business_name || 'Wandoor Paper Mart'} - Tax Invoice</Text>
           <Text
-            style={{ fontFamily: 'Helvetica-Bold', color: '#111827' }}
+            style={{ fontFamily: 'Helvetica-Bold', fontSize: 9, color: '#000000' }}
             render={({ pageNumber, totalPages }) =>
               pageNumber < totalPages ? `Continue to page number ${pageNumber + 1}` : ''
             }

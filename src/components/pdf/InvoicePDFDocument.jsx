@@ -18,9 +18,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#000000',
   },
-  // Header styles (kept untouched as requested)
+  // Header styles
   header: {
-    paddingVertical: 4,
+    paddingVertical: 6,
     paddingHorizontal: 10,
     textAlign: 'center',
     borderBottomWidth: 1,
@@ -30,13 +30,15 @@ const styles = StyleSheet.create({
     fontFamily: 'Helvetica-Bold',
     fontSize: 14,
     textTransform: 'uppercase',
-    marginBottom: 1.5,
+    lineHeight: 1.35,
+    marginBottom: 5,
     letterSpacing: 0.5,
   },
   businessAddress: {
     fontSize: 8,
     color: '#222222',
-    marginBottom: 1,
+    lineHeight: 1.3,
+    marginBottom: 3,
     maxWidth: 400,
     alignSelf: 'center',
   },
@@ -132,14 +134,14 @@ const styles = StyleSheet.create({
     borderBottomWidth: 0.5,
     borderColor: '#000000',
     alignItems: 'stretch',
-    lineHeight: 1.15,
+    lineHeight: 1.08,
   },
   // Table Cell Base & Column Widths
   cellBase: {
     justifyContent: 'center',
     borderRightWidth: 0.5,
     borderColor: '#000000',
-    paddingVertical: 5.5,
+    paddingVertical: 3,
   },
   colNo: { width: '4%', alignItems: 'center', paddingHorizontal: 1 },
   colDesc: { flex: 1, alignItems: 'flex-start', paddingHorizontal: 4 },
@@ -455,7 +457,7 @@ export function InvoicePDFDocument({ invoice, items = [], businessSettings = {} 
                   <Text style={{ fontSize: 8.5, textAlign: 'center' }}>{index + 1}</Text>
                 </View>
                 <View style={[styles.cellBase, styles.colDesc]}>
-                  <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 8.5 }}>{item.item_name}</Text>
+                  <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 8.5, lineHeight: 1.08 }}>{item.item_name}</Text>
                 </View>
                 <View style={[styles.cellBase, styles.colHsn, { alignItems: 'flex-start', paddingLeft: 4 }]}>
                   <Text style={{ fontSize: 8.5, textAlign: 'left' }}>{item.hsn_code || '-'}</Text>

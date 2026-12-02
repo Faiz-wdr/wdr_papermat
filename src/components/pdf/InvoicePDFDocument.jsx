@@ -5,14 +5,14 @@ import { numberToWordsINR } from '../../utils/invoiceCalculations';
 const styles = StyleSheet.create({
   page: {
     size: 'A4',
-    paddingTop: 24,
-    paddingBottom: 28,
+    paddingTop: 10,
+    paddingBottom: 16,
     paddingHorizontal: 24,
     fontFamily: 'Helvetica',
     fontSize: 9,
     color: '#000000',
     backgroundColor: '#FFFFFF',
-    lineHeight: 1.3,
+    lineHeight: 1.05,
   },
   container: {
     borderWidth: 1,
@@ -20,7 +20,8 @@ const styles = StyleSheet.create({
   },
   // Header styles (kept untouched as requested)
   header: {
-    padding: 10,
+    paddingVertical: 4,
+    paddingHorizontal: 10,
     textAlign: 'center',
     borderBottomWidth: 1,
     borderColor: '#000000',
@@ -29,13 +30,13 @@ const styles = StyleSheet.create({
     fontFamily: 'Helvetica-Bold',
     fontSize: 14,
     textTransform: 'uppercase',
-    marginBottom: 3,
+    marginBottom: 1.5,
     letterSpacing: 0.5,
   },
   businessAddress: {
     fontSize: 8,
     color: '#222222',
-    marginBottom: 2,
+    marginBottom: 1,
     maxWidth: 400,
     alignSelf: 'center',
   },
@@ -46,7 +47,7 @@ const styles = StyleSheet.create({
   // Banner
   banner: {
     backgroundColor: '#F3F4F6',
-    paddingVertical: 3,
+    paddingVertical: 2,
     borderBottomWidth: 1,
     borderColor: '#000000',
     textAlign: 'center',
@@ -65,18 +66,18 @@ const styles = StyleSheet.create({
   },
   metaLeft: {
     flex: 1,
-    padding: 6,
+    padding: 3.5,
     borderRightWidth: 1,
     borderColor: '#000000',
   },
   metaRight: {
     flex: 1,
-    padding: 6,
+    padding: 3.5,
     backgroundColor: '#FAFAFA',
   },
   metaRow: {
     flexDirection: 'row',
-    marginBottom: 2.5,
+    marginBottom: 1,
   },
   metaLabel: {
     fontFamily: 'Helvetica-Bold',
@@ -92,8 +93,8 @@ const styles = StyleSheet.create({
     fontSize: 8.5,
     textTransform: 'uppercase',
     color: '#4B5563',
-    marginBottom: 4,
-    paddingBottom: 2,
+    marginBottom: 1.5,
+    paddingBottom: 1,
     borderBottomWidth: 0.5,
     borderColor: '#E5E7EB',
   },
@@ -105,13 +106,13 @@ const styles = StyleSheet.create({
   },
   partyLeft: {
     flex: 1,
-    padding: 6,
+    padding: 3.5,
     borderRightWidth: 1,
     borderColor: '#000000',
   },
   partyRight: {
     flex: 1,
-    padding: 6,
+    padding: 3.5,
     backgroundColor: '#FAFAFA',
   },
   // Table
@@ -124,21 +125,22 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderColor: '#000000',
     alignItems: 'stretch',
-    minHeight: 22,
+    minHeight: 16,
   },
   tableRow: {
     flexDirection: 'row',
     borderBottomWidth: 0.5,
     borderColor: '#000000',
     alignItems: 'stretch',
-    minHeight: 20,
+    minHeight: 12,
+    lineHeight: 1.0,
   },
   // Table Cell Base & Column Widths
   cellBase: {
     justifyContent: 'center',
     borderRightWidth: 0.5,
     borderColor: '#000000',
-    paddingVertical: 2,
+    paddingVertical: 0.5,
   },
   colNo: { width: '4%', alignItems: 'center', paddingHorizontal: 1 },
   colDesc: { flex: 1, alignItems: 'flex-start', paddingHorizontal: 4 },
@@ -157,7 +159,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderColor: '#000000',
     alignItems: 'stretch',
-    minHeight: 18,
+    minHeight: 14,
   },
   // Bottom Section
   bottomSection: {
@@ -165,7 +167,7 @@ const styles = StyleSheet.create({
   },
   bottomLeft: {
     flex: 1.1,
-    padding: 6,
+    padding: 3.5,
     borderRightWidth: 1,
     borderColor: '#000000',
     justifyContent: 'space-between',
@@ -175,24 +177,24 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   wordsContainer: {
-    marginBottom: 8,
+    marginBottom: 2.5,
   },
   wordsBox: {
     fontSize: 9,
-    lineHeight: 1.35,
+    lineHeight: 1.1,
   },
   bankBox: {
-    marginBottom: 8,
+    marginBottom: 2.5,
   },
   bankHeader: {
     fontFamily: 'Helvetica-Bold',
     fontSize: 9.5,
     textDecoration: 'underline',
-    marginBottom: 4,
+    marginBottom: 1.5,
   },
   bankRow: {
     flexDirection: 'row',
-    marginBottom: 1.5,
+    marginBottom: 0.5,
   },
   bankLabel: {
     width: 65,
@@ -223,7 +225,7 @@ const styles = StyleSheet.create({
   summaryLabelCell: {
     flex: 1,
     paddingHorizontal: 6,
-    paddingVertical: 3.5,
+    paddingVertical: 2,
     borderRightWidth: 1,
     borderColor: '#000000',
     alignItems: 'flex-end',
@@ -232,7 +234,7 @@ const styles = StyleSheet.create({
   summaryValueCell: {
     width: '38%',
     paddingHorizontal: 6,
-    paddingVertical: 3.5,
+    paddingVertical: 2,
     alignItems: 'flex-end',
     justifyContent: 'center',
   },
@@ -242,10 +244,10 @@ const styles = StyleSheet.create({
     fontSize: 9.5,
   },
   signatoryContainer: {
-    padding: 8,
+    padding: 3.5,
     alignItems: 'center',
     justifyContent: 'flex-start',
-    minHeight: 68,
+    minHeight: 36,
   },
   signatoryCompany: {
     fontFamily: 'Helvetica-Bold',
@@ -255,7 +257,7 @@ const styles = StyleSheet.create({
   },
   pageFooter: {
     position: 'absolute',
-    bottom: 12,
+    bottom: 6,
     left: 24,
     right: 24,
     flexDirection: 'row',
@@ -471,12 +473,12 @@ export function InvoicePDFDocument({ invoice, items = [], businessSettings = {} 
                   <Text style={{ fontSize: 8.5, textAlign: 'right' }}>{formatNum(item.taxable_value)}</Text>
                 </View>
                 <View style={[styles.cellBase, styles.colCgst]}>
-                  <Text style={{ fontSize: 8.5, textAlign: 'right' }}>{formatNum(item.cgst_amount)}</Text>
-                  <Text style={{ fontSize: 7, color: '#4B5563', textAlign: 'right' }}>({item.cgst_rate}%)</Text>
+                  <Text style={{ fontSize: 8.5, textAlign: 'right', lineHeight: 1 }}>{formatNum(item.cgst_amount)}</Text>
+                  <Text style={{ fontSize: 7, color: '#4B5563', textAlign: 'right', lineHeight: 1 }}>({item.cgst_rate}%)</Text>
                 </View>
                 <View style={[styles.cellBase, styles.colSgst]}>
-                  <Text style={{ fontSize: 8.5, textAlign: 'right' }}>{formatNum(item.sgst_amount)}</Text>
-                  <Text style={{ fontSize: 7, color: '#4B5563', textAlign: 'right' }}>({item.sgst_rate}%)</Text>
+                  <Text style={{ fontSize: 8.5, textAlign: 'right', lineHeight: 1 }}>{formatNum(item.sgst_amount)}</Text>
+                  <Text style={{ fontSize: 7, color: '#4B5563', textAlign: 'right', lineHeight: 1 }}>({item.sgst_rate}%)</Text>
                 </View>
                 <View style={[styles.cellBase, styles.colTotal]}>
                   <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 8.5, textAlign: 'right' }}>{formatNum(item.total)}</Text>
@@ -596,9 +598,15 @@ export function InvoicePDFDocument({ invoice, items = [], businessSettings = {} 
           </View>
         </View>
 
-        {/* Dynamic Page Numbering in Footer */}
+        {/* Dynamic Page Numbering & Continuation in Footer */}
         <View style={styles.pageFooter} fixed>
           <Text>{businessSettings?.business_name || 'Wandoor Paper Mart'} - Tax Invoice</Text>
+          <Text
+            style={{ fontFamily: 'Helvetica-Bold', color: '#111827' }}
+            render={({ pageNumber, totalPages }) =>
+              pageNumber < totalPages ? `Continue to page number ${pageNumber + 1}` : ''
+            }
+          />
           <Text render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`} />
         </View>
       </Page>

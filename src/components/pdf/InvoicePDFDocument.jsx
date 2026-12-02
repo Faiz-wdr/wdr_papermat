@@ -6,13 +6,13 @@ const styles = StyleSheet.create({
   page: {
     size: 'A4',
     paddingTop: 14,
-    paddingBottom: 28,
+    paddingBottom: 34,
     paddingHorizontal: 24,
     fontFamily: 'Helvetica',
     fontSize: 9,
     color: '#000000',
     backgroundColor: '#FFFFFF',
-    lineHeight: 1.15,
+    lineHeight: 1.25,
   },
   container: {
     borderWidth: 1,
@@ -132,7 +132,6 @@ const styles = StyleSheet.create({
     borderBottomWidth: 0.5,
     borderColor: '#000000',
     alignItems: 'stretch',
-    minHeight: 32,
     lineHeight: 1.15,
   },
   // Table Cell Base & Column Widths
@@ -140,7 +139,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRightWidth: 0.5,
     borderColor: '#000000',
-    paddingVertical: 3,
+    paddingVertical: 5.5,
   },
   colNo: { width: '4%', alignItems: 'center', paddingHorizontal: 1 },
   colDesc: { flex: 1, alignItems: 'flex-start', paddingHorizontal: 4 },
@@ -257,7 +256,7 @@ const styles = StyleSheet.create({
   },
   pageFooter: {
     position: 'absolute',
-    bottom: 10,
+    top: 816,
     left: 24,
     right: 24,
     flexDirection: 'row',

@@ -199,8 +199,8 @@ export function InvoiceDetail() {
     (Number(invoice.total_cgst) || 0) +
     (Number(invoice.total_sgst) || 0)
   ) : 0;
-  const roundOff = invoice ? round2(
-    unroundedTotal - (Number(invoice.grand_total) || 0)
+  const signedRoundOff = invoice ? round2(
+    (Number(invoice.grand_total) || 0) - unroundedTotal
   ) : 0;
 
   return (
@@ -499,73 +499,63 @@ export function InvoiceDetail() {
         <div className="invoice-footer-section invoice-2col-grid grid grid-cols-1 sm:grid-cols-2 print:grid-cols-2 text-xs">
           {/* Left Column */}
           <div className="invoice-col-left p-4 border-b sm:border-b-0 sm:border-r print:border-b-0 print:border-r border-[#222222] flex flex-col justify-between space-y-4">
-            <div>
-              <div className="font-semibold text-xs mb-1">Total Amount in Words:</div>
-              <div className="font-bold italic text-sm text-[#222222] bg-gray-50 p-2 border border-gray-300">
+            <div className="space-y-4">
+              <div className="text-sm text-[#222222]">
                 {numberToWordsINR(invoice.grand_total)}
               </div>
+
+              {/* Bank Details from Settings */}
+              <div className="space-y-1">
+                <div className="font-bold underline text-sm text-[#222222] pb-1">
+                  Bank Details
+                </div>
+                <div className="grid grid-cols-3 gap-1 pt-1">
+                  <span className="font-semibold text-[#6B7280]">Bank Name:</span>
+                  <span className="col-span-2 font-bold">{businessSettings?.bank_name || 'Punjab National Bank'}</span>
+
+                  <span className="font-semibold text-[#6B7280]">Branch:</span>
+                  <span className="col-span-2">{businessSettings?.bank_branch || 'Wandoor Branch'}</span>
+
+                  <span className="font-semibold text-[#6B7280]">Acc No:</span>
+                  <span className="col-span-2 font-mono font-bold">{businessSettings?.account_number || '4363008700003408'}</span>
+
+                  <span className="font-semibold text-[#6B7280]">IFSC Code:</span>
+                  <span className="col-span-2 font-mono">{businessSettings?.ifsc_code || 'PUNB0436300'}</span>
+                </div>
+              </div>
             </div>
 
-            {/* Bank Details Box from Settings */}
-            <div className="border border-[#222222] p-3 space-y-1 bg-white">
-              <div className="font-bold uppercase tracking-wider text-[11px] pb-1 border-b border-gray-200">
-                Bank Details
-              </div>
-              <div className="grid grid-cols-3 gap-1 pt-1">
-                <span className="font-semibold text-[#6B7280]">Bank Name:</span>
-                <span className="col-span-2 font-bold">{businessSettings?.bank_name || 'Punjab National Bank'}</span>
-
-                <span className="font-semibold text-[#6B7280]">Branch:</span>
-                <span className="col-span-2">{businessSettings?.bank_branch || 'Wandoor Branch'}</span>
-
-                <span className="font-semibold text-[#6B7280]">Acc No:</span>
-                <span className="col-span-2 font-mono font-bold">{businessSettings?.account_number || '4363008700003408'}</span>
-
-                <span className="font-semibold text-[#6B7280]">IFSC Code:</span>
-                <span className="col-span-2 font-mono">{businessSettings?.ifsc_code || 'PUNB0436300'}</span>
-              </div>
-            </div>
-
-            <div className="text-[10px] text-[#6B7280] italic">
-              Certified that the particulars given above are true and correct.
+            <div className="text-xs text-[#222222] italic">
+              I declare that the particular given above are true and correct.
             </div>
           </div>
 
-          {/* Right Column: Grand Total & Signature */}
+          {/* Right Column: Breakdown & Company Signatory */}
           <div className="flex flex-col justify-between">
             {/* Calculation Breakdowns */}
-            <div className="divide-y divide-[#222222] border-b border-[#222222]">
-              <div className="flex justify-between p-2 font-medium">
-                <span>Taxable Value:</span>
-                <span>{formatCurrency(invoice.taxable_value)}</span>
+            <div className="border-b border-[#222222]">
+              <div className="grid grid-cols-[1fr_38%] border-b border-[#222222]">
+                <div className="px-3 py-1.5 text-right border-r border-[#222222]">Total CGST:</div>
+                <div className="px-3 py-1.5 text-right">{Number(invoice.total_cgst || 0).toFixed(2)}</div>
               </div>
-              <div className="flex justify-between p-2 font-medium">
-                <span>Total CGST:</span>
-                <span>{formatCurrency(invoice.total_cgst)}</span>
+              <div className="grid grid-cols-[1fr_38%] border-b border-[#222222]">
+                <div className="px-3 py-1.5 text-right border-r border-[#222222]">Total SGST:</div>
+                <div className="px-3 py-1.5 text-right">{Number(invoice.total_sgst || 0).toFixed(2)}</div>
               </div>
-              <div className="flex justify-between p-2 font-medium">
-                <span>Total SGST:</span>
-                <span>{formatCurrency(invoice.total_sgst)}</span>
+              <div className="grid grid-cols-[1fr_38%] border-b border-[#222222]">
+                <div className="px-3 py-1.5 text-right border-r border-[#222222]">Round Off</div>
+                <div className="px-3 py-1.5 text-right">{Number(signedRoundOff || 0).toFixed(2)}</div>
               </div>
-              {roundOff > 0.001 && (
-                <div className="flex justify-between p-2 font-medium text-xs text-[#6B7280]">
-                  <span>Round Off:</span>
-                  <span className="font-mono text-red-600">-{formatCurrency(roundOff)}</span>
-                </div>
-              )}
-              <div className="flex justify-between p-3 font-extrabold text-base bg-gray-100">
-                <span>Grand Total:</span>
-                <span className="text-[#358FFF]">{formatCurrency(invoice.grand_total)}</span>
+              <div className="grid grid-cols-[1fr_38%] font-bold text-sm">
+                <div className="px-3 py-1.5 text-right border-r border-[#222222]">Total</div>
+                <div className="px-3 py-1.5 text-right">{Number(invoice.grand_total || 0).toFixed(2)}</div>
               </div>
             </div>
 
-            {/* Authorised Signatory Box */}
-            <div className="p-6 text-center flex flex-col items-center justify-end h-36">
-              <div className="text-xs font-bold uppercase tracking-wider mb-8">
-                For {businessSettings?.business_name || 'WANDOOR PAPER MART'}
-              </div>
-              <div className="border-t border-dashed border-gray-400 w-48 pt-1 text-xs text-[#6B7280]">
-                Authorised Signatory
+            {/* Company Signatory Box */}
+            <div className="p-4 text-center flex flex-col items-center justify-start min-h-[110px]">
+              <div className="text-sm font-bold uppercase tracking-wider">
+                {businessSettings?.business_name || 'WANDOOR PAPER MART'}
               </div>
             </div>
           </div>

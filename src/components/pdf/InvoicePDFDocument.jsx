@@ -175,46 +175,28 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   wordsContainer: {
-    marginBottom: 6,
-  },
-  wordsLabel: {
-    fontFamily: 'Helvetica-Bold',
-    fontSize: 8.5,
-    marginBottom: 2,
+    marginBottom: 8,
   },
   wordsBox: {
-    fontFamily: 'Helvetica-Oblique',
     fontSize: 9,
-    backgroundColor: '#FAFAFA',
-    borderWidth: 0.5,
-    borderColor: '#D1D5DB',
-    padding: 4,
-    lineHeight: 1.3,
+    lineHeight: 1.35,
   },
   bankBox: {
-    borderWidth: 0.5,
-    borderColor: '#000000',
-    padding: 5,
-    marginBottom: 6,
-    backgroundColor: '#FFFFFF',
+    marginBottom: 8,
   },
   bankHeader: {
     fontFamily: 'Helvetica-Bold',
-    fontSize: 8.5,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-    marginBottom: 3,
-    paddingBottom: 2,
-    borderBottomWidth: 0.5,
-    borderColor: '#E5E7EB',
+    fontSize: 9.5,
+    textDecoration: 'underline',
+    marginBottom: 4,
   },
   bankRow: {
     flexDirection: 'row',
     marginBottom: 1.5,
   },
   bankLabel: {
-    width: 60,
-    fontSize: 8,
+    width: 65,
+    fontSize: 8.5,
     color: '#4B5563',
   },
   bankValue: {
@@ -223,54 +205,53 @@ const styles = StyleSheet.create({
     fontFamily: 'Helvetica-Bold',
   },
   declarationText: {
-    fontSize: 7.5,
-    color: '#4B5563',
+    fontSize: 8.5,
+    color: '#111827',
     fontFamily: 'Helvetica-Oblique',
   },
-  // Calculation summary
+  // Calculation summary (2-column grid with vertical divider)
   summaryTable: {
     borderBottomWidth: 1,
     borderColor: '#000000',
   },
   summaryRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingHorizontal: 6,
-    paddingVertical: 3,
-    borderBottomWidth: 0.5,
-    borderColor: '#E5E7EB',
+    borderBottomWidth: 1,
+    borderColor: '#000000',
     fontSize: 9,
+  },
+  summaryLabelCell: {
+    flex: 1,
+    paddingHorizontal: 6,
+    paddingVertical: 3.5,
+    borderRightWidth: 1,
+    borderColor: '#000000',
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+  },
+  summaryValueCell: {
+    width: '38%',
+    paddingHorizontal: 6,
+    paddingVertical: 3.5,
+    alignItems: 'flex-end',
+    justifyContent: 'center',
   },
   grandTotalRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingHorizontal: 6,
-    paddingVertical: 4,
-    backgroundColor: '#F3F4F6',
     fontFamily: 'Helvetica-Bold',
-    fontSize: 10,
+    fontSize: 9.5,
   },
   signatoryContainer: {
     padding: 8,
     alignItems: 'center',
-    justifyContent: 'flex-end',
-    height: 70,
+    justifyContent: 'flex-start',
+    minHeight: 68,
   },
   signatoryCompany: {
     fontFamily: 'Helvetica-Bold',
-    fontSize: 8.5,
+    fontSize: 9.5,
     textTransform: 'uppercase',
-    marginBottom: 26,
     textAlign: 'center',
-  },
-  signatoryLine: {
-    borderTopWidth: 0.5,
-    borderTopColor: '#6B7280',
-    width: 120,
-    textAlign: 'center',
-    paddingTop: 2,
-    fontSize: 8,
-    color: '#4B5563',
   },
   pageFooter: {
     position: 'absolute',
@@ -309,11 +290,8 @@ export function InvoicePDFDocument({ invoice, items = [], businessSettings = {} 
       (Number(invoice?.total_sgst) || 0)
     ).toFixed(2)
   );
-  const roundOff = Number(
-    (
-      unroundedTotal -
-      (Number(invoice?.grand_total) || 0)
-    ).toFixed(2)
+  const signedRoundOff = Number(
+    ((Number(invoice?.grand_total) || 0) - unroundedTotal).toFixed(2)
   );
 
   return (
@@ -537,87 +515,89 @@ export function InvoicePDFDocument({ invoice, items = [], businessSettings = {} 
           <View style={styles.bottomSection} wrap={false}>
             {/* Left Column */}
             <View style={styles.bottomLeft}>
-              <View style={styles.wordsContainer}>
-                <Text style={styles.wordsLabel}>Total Amount in Words:</Text>
-                <Text style={styles.wordsBox}>
-                  {numberToWordsINR(invoice?.grand_total)}
-                </Text>
-              </View>
+              <View>
+                <View style={styles.wordsContainer}>
+                  <Text style={styles.wordsBox}>
+                    {numberToWordsINR(invoice?.grand_total)}
+                  </Text>
+                </View>
 
-              {/* Bank Details from Settings */}
-              <View style={styles.bankBox}>
-                <Text style={styles.bankHeader}>Bank Details</Text>
-                <View style={styles.bankRow}>
-                  <Text style={styles.bankLabel}>Bank Name:</Text>
-                  <Text style={styles.bankValue}>
-                    {businessSettings?.bank_name || 'Punjab National Bank'}
-                  </Text>
-                </View>
-                <View style={styles.bankRow}>
-                  <Text style={styles.bankLabel}>Branch:</Text>
-                  <Text style={styles.bankValue}>
-                    {businessSettings?.bank_branch || 'Wandoor Branch'}
-                  </Text>
-                </View>
-                <View style={styles.bankRow}>
-                  <Text style={styles.bankLabel}>Account No:</Text>
-                  <Text style={styles.bankValue}>
-                    {businessSettings?.account_number || '4363008700003408'}
-                  </Text>
-                </View>
-                <View style={styles.bankRow}>
-                  <Text style={styles.bankLabel}>IFSC Code:</Text>
-                  <Text style={styles.bankValue}>
-                    {businessSettings?.ifsc_code || 'PUNB0436300'}
-                  </Text>
+                {/* Bank Details from Settings */}
+                <View style={styles.bankBox}>
+                  <Text style={styles.bankHeader}>Bank Details</Text>
+                  <View style={styles.bankRow}>
+                    <Text style={styles.bankLabel}>Bank Name:</Text>
+                    <Text style={styles.bankValue}>
+                      {businessSettings?.bank_name || 'Punjab National Bank'}
+                    </Text>
+                  </View>
+                  <View style={styles.bankRow}>
+                    <Text style={styles.bankLabel}>Branch:</Text>
+                    <Text style={styles.bankValue}>
+                      {businessSettings?.bank_branch || 'Wandoor Branch'}
+                    </Text>
+                  </View>
+                  <View style={styles.bankRow}>
+                    <Text style={styles.bankLabel}>Account No:</Text>
+                    <Text style={styles.bankValue}>
+                      {businessSettings?.account_number || '4363008700003408'}
+                    </Text>
+                  </View>
+                  <View style={styles.bankRow}>
+                    <Text style={styles.bankLabel}>IFSC Code:</Text>
+                    <Text style={styles.bankValue}>
+                      {businessSettings?.ifsc_code || 'PUNB0436300'}
+                    </Text>
+                  </View>
                 </View>
               </View>
 
               <Text style={styles.declarationText}>
-                Certified that the particulars given above are true and correct.
+                I declare that the particular given above are true and correct.
               </Text>
             </View>
 
-            {/* Right Column: Breakdown & Authorised Signatory */}
+            {/* Right Column: Breakdown & Company Signatory */}
             <View style={styles.bottomRight}>
               <View style={styles.summaryTable}>
                 <View style={styles.summaryRow}>
-                  <Text>Taxable Value :</Text>
-                  <Text style={{ fontFamily: 'Helvetica-Bold' }}>
-                    Rs. {formatNum(invoice?.taxable_value)}
-                  </Text>
-                </View>
-                <View style={styles.summaryRow}>
-                  <Text>Total CGST :</Text>
-                  <Text style={{ fontFamily: 'Helvetica-Bold' }}>
-                    Rs. {formatNum(invoice?.total_cgst)}
-                  </Text>
-                </View>
-                <View style={styles.summaryRow}>
-                  <Text>Total SGST :</Text>
-                  <Text style={{ fontFamily: 'Helvetica-Bold' }}>
-                    Rs. {formatNum(invoice?.total_sgst)}
-                  </Text>
-                </View>
-                {roundOff > 0.001 && (
-                  <View style={styles.summaryRow}>
-                    <Text>Round Off :</Text>
-                    <Text style={{ fontFamily: 'Helvetica-Bold' }}>
-                      -Rs. {formatNum(roundOff)}
-                    </Text>
+                  <View style={styles.summaryLabelCell}>
+                    <Text>Total CGST:</Text>
                   </View>
-                )}
+                  <View style={styles.summaryValueCell}>
+                    <Text>{formatNum(invoice?.total_cgst)}</Text>
+                  </View>
+                </View>
+                <View style={styles.summaryRow}>
+                  <View style={styles.summaryLabelCell}>
+                    <Text>Total SGST:</Text>
+                  </View>
+                  <View style={styles.summaryValueCell}>
+                    <Text>{formatNum(invoice?.total_sgst)}</Text>
+                  </View>
+                </View>
+                <View style={styles.summaryRow}>
+                  <View style={styles.summaryLabelCell}>
+                    <Text>Round Off</Text>
+                  </View>
+                  <View style={styles.summaryValueCell}>
+                    <Text>{formatNum(signedRoundOff)}</Text>
+                  </View>
+                </View>
                 <View style={styles.grandTotalRow}>
-                  <Text>Grand Total :</Text>
-                  <Text>Rs. {formatNum(invoice?.grand_total)}</Text>
+                  <View style={styles.summaryLabelCell}>
+                    <Text>Total</Text>
+                  </View>
+                  <View style={styles.summaryValueCell}>
+                    <Text>{formatNum(invoice?.grand_total)}</Text>
+                  </View>
                 </View>
               </View>
 
               <View style={styles.signatoryContainer}>
                 <Text style={styles.signatoryCompany}>
-                  For {businessSettings?.business_name || 'WANDOOR PAPER MART'}
+                  {businessSettings?.business_name || 'WANDOOR PAPER MART'}
                 </Text>
-                <Text style={styles.signatoryLine}>Authorised Signatory</Text>
               </View>
             </View>
           </View>

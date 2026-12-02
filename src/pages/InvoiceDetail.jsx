@@ -534,13 +534,10 @@ export function InvoiceDetail() {
           <div className="flex flex-col justify-between">
             {/* Calculation Breakdowns */}
             <div className="border-b border-[#222222]">
+              <div className="h-3 border-b border-[#222222]" />
               <div className="grid grid-cols-[1fr_38%] border-b border-[#222222]">
-                <div className="px-3 py-1.5 text-right border-r border-[#222222]">Total CGST:</div>
-                <div className="px-3 py-1.5 text-right">{Number(invoice.total_cgst || 0).toFixed(2)}</div>
-              </div>
-              <div className="grid grid-cols-[1fr_38%] border-b border-[#222222]">
-                <div className="px-3 py-1.5 text-right border-r border-[#222222]">Total SGST:</div>
-                <div className="px-3 py-1.5 text-right">{Number(invoice.total_sgst || 0).toFixed(2)}</div>
+                <div className="px-3 py-1.5 text-right border-r border-[#222222]">TCS</div>
+                <div className="px-3 py-1.5 text-right">{invoice.tcs ?? 0}</div>
               </div>
               <div className="grid grid-cols-[1fr_38%] border-b border-[#222222]">
                 <div className="px-3 py-1.5 text-right border-r border-[#222222]">Round Off</div>

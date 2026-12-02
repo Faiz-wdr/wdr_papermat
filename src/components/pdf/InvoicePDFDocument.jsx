@@ -560,20 +560,13 @@ export function InvoicePDFDocument({ invoice, items = [], businessSettings = {} 
             {/* Right Column: Breakdown & Company Signatory */}
             <View style={styles.bottomRight}>
               <View style={styles.summaryTable}>
+                <View style={{ height: 10, borderBottomWidth: 1, borderColor: '#000000' }} />
                 <View style={styles.summaryRow}>
                   <View style={styles.summaryLabelCell}>
-                    <Text>Total CGST:</Text>
+                    <Text>TCS</Text>
                   </View>
                   <View style={styles.summaryValueCell}>
-                    <Text>{formatNum(invoice?.total_cgst)}</Text>
-                  </View>
-                </View>
-                <View style={styles.summaryRow}>
-                  <View style={styles.summaryLabelCell}>
-                    <Text>Total SGST:</Text>
-                  </View>
-                  <View style={styles.summaryValueCell}>
-                    <Text>{formatNum(invoice?.total_sgst)}</Text>
+                    <Text>{invoice?.tcs ?? 0}</Text>
                   </View>
                 </View>
                 <View style={styles.summaryRow}>

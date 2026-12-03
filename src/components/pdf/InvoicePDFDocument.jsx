@@ -9,7 +9,7 @@ const styles = StyleSheet.create({
     paddingBottom: 34,
     paddingHorizontal: 24,
     fontFamily: 'Helvetica',
-    fontSize: 9,
+    fontSize: 10,
     color: '#000000',
     backgroundColor: '#FFFFFF',
     lineHeight: 1.25,
@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   businessAddress: {
-    fontSize: 8,
+    fontSize: 9,
     color: '#222222',
     lineHeight: 1.3,
     marginBottom: 3,
@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   businessContact: {
-    fontSize: 8,
+    fontSize: 9,
     color: '#222222',
   },
   // Banner
@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
   },
   bannerText: {
     fontFamily: 'Helvetica-Bold',
-    fontSize: 10,
+    fontSize: 11,
     letterSpacing: 1,
     textTransform: 'uppercase',
   },
@@ -83,16 +83,16 @@ const styles = StyleSheet.create({
   },
   metaLabel: {
     fontFamily: 'Helvetica-Bold',
-    width: 80,
-    fontSize: 9,
+    width: 85,
+    fontSize: 10,
   },
   metaValue: {
     flex: 1,
-    fontSize: 9,
+    fontSize: 10,
   },
   metaHeading: {
     fontFamily: 'Helvetica-Bold',
-    fontSize: 8.5,
+    fontSize: 9.5,
     textTransform: 'uppercase',
     color: '#4B5563',
     marginBottom: 1.5,
@@ -131,8 +131,6 @@ const styles = StyleSheet.create({
   },
   tableRow: {
     flexDirection: 'row',
-    borderBottomWidth: 0.5,
-    borderColor: '#000000',
     alignItems: 'stretch',
     lineHeight: 1.08,
   },
@@ -157,6 +155,7 @@ const styles = StyleSheet.create({
   tableTotalRow: {
     flexDirection: 'row',
     backgroundColor: '#F9FAFB',
+    borderTopWidth: 1,
     borderBottomWidth: 1,
     borderColor: '#000000',
     alignItems: 'stretch',
@@ -181,7 +180,7 @@ const styles = StyleSheet.create({
     marginBottom: 2.5,
   },
   wordsBox: {
-    fontSize: 9,
+    fontSize: 10,
     lineHeight: 1.1,
   },
   bankBox: {
@@ -189,7 +188,7 @@ const styles = StyleSheet.create({
   },
   bankHeader: {
     fontFamily: 'Helvetica-Bold',
-    fontSize: 9.5,
+    fontSize: 10.5,
     textDecoration: 'underline',
     marginBottom: 1.5,
   },
@@ -198,17 +197,17 @@ const styles = StyleSheet.create({
     marginBottom: 0.5,
   },
   bankLabel: {
-    width: 65,
-    fontSize: 8.5,
+    width: 72,
+    fontSize: 9.5,
     color: '#4B5563',
   },
   bankValue: {
     flex: 1,
-    fontSize: 8.5,
+    fontSize: 9.5,
     fontFamily: 'Helvetica-Bold',
   },
   declarationText: {
-    fontSize: 8.5,
+    fontSize: 9.5,
     color: '#111827',
     fontFamily: 'Helvetica-Oblique',
   },
@@ -221,7 +220,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     borderBottomWidth: 1,
     borderColor: '#000000',
-    fontSize: 9,
+    fontSize: 10,
   },
   summaryLabelCell: {
     flex: 1,
@@ -242,7 +241,7 @@ const styles = StyleSheet.create({
   grandTotalRow: {
     flexDirection: 'row',
     fontFamily: 'Helvetica-Bold',
-    fontSize: 9.5,
+    fontSize: 10.5,
   },
   signatoryContainer: {
     padding: 3.5,
@@ -252,7 +251,7 @@ const styles = StyleSheet.create({
   },
   signatoryCompany: {
     fontFamily: 'Helvetica-Bold',
-    fontSize: 9.5,
+    fontSize: 10.5,
     textTransform: 'uppercase',
     textAlign: 'center',
   },
@@ -264,7 +263,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    fontSize: 8.5,
+    fontSize: 9.5,
     color: '#4B5563',
   },
 });
@@ -419,34 +418,34 @@ export function InvoicePDFDocument({ invoice, items = [], businessSettings = {} 
             {/* Table Header: fixed repeats this header across multiple pages */}
             <View style={styles.tableHeader} fixed>
               <View style={[styles.cellBase, styles.colNo]}>
-                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 8.5, textAlign: 'center' }}>No</Text>
+                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 9.5, textAlign: 'center' }}>No</Text>
               </View>
               <View style={[styles.cellBase, styles.colDesc]}>
-                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 8.5 }}>Description Of Goods</Text>
+                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 9.5 }}>Description Of Goods</Text>
               </View>
               <View style={[styles.cellBase, styles.colHsn]}>
-                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 8.5, textAlign: 'center' }}>HSN Code</Text>
+                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 9.5, textAlign: 'center' }}>HSN Code</Text>
               </View>
               <View style={[styles.cellBase, styles.colQty]}>
-                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 8.5, textAlign: 'center' }}>Qty</Text>
+                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 9.5, textAlign: 'center' }}>Qty</Text>
               </View>
               <View style={[styles.cellBase, styles.colUom]}>
-                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 8.5, textAlign: 'center' }}>UOM</Text>
+                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 9.5, textAlign: 'center' }}>UOM</Text>
               </View>
               <View style={[styles.cellBase, styles.colRate]}>
-                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 8.5, textAlign: 'right' }}>Unit Rate</Text>
+                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 9.5, textAlign: 'right' }}>Unit Rate</Text>
               </View>
               <View style={[styles.cellBase, styles.colTaxable]}>
-                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 8.5, textAlign: 'right' }}>Taxable Val</Text>
+                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 9.5, textAlign: 'right' }}>Taxable Val</Text>
               </View>
               <View style={[styles.cellBase, styles.colCgst]}>
-                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 8.5, textAlign: 'right' }}>CGST</Text>
+                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 9.5, textAlign: 'right' }}>CGST</Text>
               </View>
               <View style={[styles.cellBase, styles.colSgst]}>
-                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 8.5, textAlign: 'right' }}>SGST</Text>
+                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 9.5, textAlign: 'right' }}>SGST</Text>
               </View>
               <View style={[styles.cellBase, styles.colTotal]}>
-                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 8.5, textAlign: 'right' }}>Total</Text>
+                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 9.5, textAlign: 'right' }}>Total</Text>
               </View>
             </View>
 
@@ -454,36 +453,36 @@ export function InvoicePDFDocument({ invoice, items = [], businessSettings = {} 
             {items.map((item, index) => (
               <View key={item.id || index} style={styles.tableRow} wrap={false}>
                 <View style={[styles.cellBase, styles.colNo]}>
-                  <Text style={{ fontSize: 8.5, textAlign: 'center' }}>{index + 1}</Text>
+                  <Text style={{ fontSize: 9.5, textAlign: 'center' }}>{index + 1}</Text>
                 </View>
                 <View style={[styles.cellBase, styles.colDesc]}>
-                  <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 8.5, lineHeight: 1.08 }}>{item.item_name}</Text>
+                  <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 9.5, lineHeight: 1.08 }}>{item.item_name}</Text>
                 </View>
                 <View style={[styles.cellBase, styles.colHsn, { alignItems: 'flex-start', paddingLeft: 4 }]}>
-                  <Text style={{ fontSize: 8.5, textAlign: 'left' }}>{item.hsn_code || '-'}</Text>
+                  <Text style={{ fontSize: 9.5, textAlign: 'left' }}>{item.hsn_code || '-'}</Text>
                 </View>
                 <View style={[styles.cellBase, styles.colQty]}>
-                  <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 8.5, textAlign: 'center' }}>{item.qty}</Text>
+                  <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 9.5, textAlign: 'center' }}>{item.qty}</Text>
                 </View>
                 <View style={[styles.cellBase, styles.colUom]}>
-                  <Text style={{ fontSize: 8.5, textAlign: 'center' }}>{item.uom || 'PCS'}</Text>
+                  <Text style={{ fontSize: 9.5, textAlign: 'center' }}>{item.uom || 'PCS'}</Text>
                 </View>
                 <View style={[styles.cellBase, styles.colRate]}>
-                  <Text style={{ fontSize: 8.5, textAlign: 'right' }}>{formatNum(item.unit_rate)}</Text>
+                  <Text style={{ fontSize: 9.5, textAlign: 'right' }}>{formatNum(item.unit_rate)}</Text>
                 </View>
                 <View style={[styles.cellBase, styles.colTaxable]}>
-                  <Text style={{ fontSize: 8.5, textAlign: 'right' }}>{formatNum(item.taxable_value)}</Text>
+                  <Text style={{ fontSize: 9.5, textAlign: 'right' }}>{formatNum(item.taxable_value)}</Text>
                 </View>
                 <View style={[styles.cellBase, styles.colCgst]}>
-                  <Text style={{ fontSize: 8.5, textAlign: 'right', lineHeight: 1 }}>{formatNum(item.cgst_amount)}</Text>
-                  <Text style={{ fontSize: 7, color: '#4B5563', textAlign: 'right', lineHeight: 1 }}>({item.cgst_rate}%)</Text>
+                  <Text style={{ fontSize: 9.5, textAlign: 'right', lineHeight: 1 }}>{formatNum(item.cgst_amount)}</Text>
+                  <Text style={{ fontSize: 8, color: '#4B5563', textAlign: 'right', lineHeight: 1 }}>({item.cgst_rate}%)</Text>
                 </View>
                 <View style={[styles.cellBase, styles.colSgst]}>
-                  <Text style={{ fontSize: 8.5, textAlign: 'right', lineHeight: 1 }}>{formatNum(item.sgst_amount)}</Text>
-                  <Text style={{ fontSize: 7, color: '#4B5563', textAlign: 'right', lineHeight: 1 }}>({item.sgst_rate}%)</Text>
+                  <Text style={{ fontSize: 9.5, textAlign: 'right', lineHeight: 1 }}>{formatNum(item.sgst_amount)}</Text>
+                  <Text style={{ fontSize: 8, color: '#4B5563', textAlign: 'right', lineHeight: 1 }}>({item.sgst_rate}%)</Text>
                 </View>
                 <View style={[styles.cellBase, styles.colTotal]}>
-                  <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 8.5, textAlign: 'right' }}>{formatNum(item.total)}</Text>
+                  <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 9.5, textAlign: 'right' }}>{formatNum(item.total)}</Text>
                 </View>
               </View>
             ))}
@@ -492,25 +491,25 @@ export function InvoicePDFDocument({ invoice, items = [], businessSettings = {} 
             <View style={styles.tableTotalRow} wrap={false}>
               <View style={[styles.cellBase, styles.colNo, { borderRightWidth: 0 }]} />
               <View style={[styles.cellBase, styles.colDesc, { alignItems: 'center' }]}>
-                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 8.5 }}>TOTAL</Text>
+                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 9.5 }}>TOTAL</Text>
               </View>
               <View style={[styles.cellBase, styles.colHsn]} />
               <View style={[styles.cellBase, styles.colQty]}>
-                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 8.5, textAlign: 'center' }}>{totalQty}</Text>
+                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 9.5, textAlign: 'center' }}>{totalQty}</Text>
               </View>
               <View style={[styles.cellBase, styles.colUom]} />
               <View style={[styles.cellBase, styles.colRate]} />
               <View style={[styles.cellBase, styles.colTaxable]}>
-                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 8.5, textAlign: 'right' }}>{formatNum(invoice?.taxable_value)}</Text>
+                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 9.5, textAlign: 'right' }}>{formatNum(invoice?.taxable_value)}</Text>
               </View>
               <View style={[styles.cellBase, styles.colCgst]}>
-                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 8.5, textAlign: 'right' }}>{formatNum(invoice?.total_cgst)}</Text>
+                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 9.5, textAlign: 'right' }}>{formatNum(invoice?.total_cgst)}</Text>
               </View>
               <View style={[styles.cellBase, styles.colSgst]}>
-                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 8.5, textAlign: 'right' }}>{formatNum(invoice?.total_sgst)}</Text>
+                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 9.5, textAlign: 'right' }}>{formatNum(invoice?.total_sgst)}</Text>
               </View>
               <View style={[styles.cellBase, styles.colTotal]}>
-                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 8.5, textAlign: 'right' }}>{formatNum(unroundedTotal)}</Text>
+                <Text style={{ fontFamily: 'Helvetica-Bold', fontSize: 9.5, textAlign: 'right' }}>{formatNum(unroundedTotal)}</Text>
               </View>
             </View>
           </View>
@@ -604,7 +603,7 @@ export function InvoicePDFDocument({ invoice, items = [], businessSettings = {} 
         <View style={styles.pageFooter} fixed>
           <Text>{businessSettings?.business_name || 'Wandoor Paper Mart'} - Tax Invoice</Text>
           <Text
-            style={{ fontFamily: 'Helvetica-Bold', fontSize: 9, color: '#000000' }}
+            style={{ fontFamily: 'Helvetica-Bold', fontSize: 10, color: '#000000' }}
             render={({ pageNumber, totalPages }) =>
               pageNumber < totalPages ? `Continue to page number ${pageNumber + 1}` : ''
             }

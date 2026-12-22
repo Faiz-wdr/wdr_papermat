@@ -550,9 +550,12 @@ export function InvoiceDetail() {
             </div>
 
             {/* Company Signatory Box */}
-            <div className="p-4 text-center flex flex-col items-center justify-start min-h-[110px]">
-              <div className="text-sm font-bold uppercase tracking-wider">
+            <div className="p-4 text-center flex flex-col items-center justify-start min-h-[160px]">
+              <div className="text-sm font-bold uppercase tracking-wider mb-4">
                 {businessSettings?.business_name || 'WANDOOR PAPER MART'}
+              </div>
+              <div className="text-xs text-[#374151]">
+                Authorised Signatory
               </div>
             </div>
           </div>

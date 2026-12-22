@@ -248,15 +248,23 @@ const styles = StyleSheet.create({
     fontSize: 10.5,
   },
   signatoryContainer: {
-    padding: 3.5,
+    paddingTop: 6,
+    paddingBottom: 10,
+    paddingHorizontal: 6,
     alignItems: 'center',
     justifyContent: 'flex-start',
-    minHeight: 36,
+    minHeight: 115,
   },
   signatoryCompany: {
     fontFamily: 'Helvetica-Bold',
     fontSize: 10.5,
     textTransform: 'uppercase',
+    textAlign: 'center',
+    marginBottom: 14,
+  },
+  signatoryLabel: {
+    fontSize: 9.5,
+    color: '#374151',
     textAlign: 'center',
   },
   pageFooter: {
@@ -598,6 +606,7 @@ export function InvoicePDFDocument({ invoice, items = [], businessSettings = {} 
                 <Text style={styles.signatoryCompany}>
                   {businessSettings?.business_name || 'WANDOOR PAPER MART'}
                 </Text>
+                <Text style={styles.signatoryLabel}>Authorised Signatory</Text>
               </View>
             </View>
           </View>

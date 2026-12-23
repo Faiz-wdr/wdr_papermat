@@ -194,7 +194,67 @@ export function CreateInvoice() {
         grand_total: totals.grandTotal,
       };
 
-      const itemsPayload = items.map((it) => {
+      // Automatically save any new custom line items (without item_id) to the items catalog
+      const resolvedItems = [...items];
+      const newItemsNeedingSave = resolvedItems
+        .map((it, idx) => ({ it: calculateItemTotals(it), idx }))
+        .filter(({ it }) => !it.item_id && it.item_name && it.item_name.trim());
+
+      if (newItemsNeedingSave.length > 0) {
+        try {
+          const { data: existingCatalog } = await supabase
+            .from('items')
+            .select('id, name');
+
+          const nameToIdMap = new Map(
+            (existingCatalog || []).map((row) => [
+              (row.name || '').trim().toLowerCase(),
+              row.id,
+            ])
+          );
+
+          for (const { it, idx } of newItemsNeedingSave) {
+            const cleanName = it.item_name.trim();
+            const key = cleanName.toLowerCase();
+
+            if (nameToIdMap.has(key)) {
+              resolvedItems[idx] = {
+                ...resolvedItems[idx],
+                item_id: nameToIdMap.get(key),
+              };
+            } else {
+              const { data: insertedItem, error: insertItemErr } = await supabase
+                .from('items')
+                .insert([
+                  {
+                    name: cleanName,
+                    hsn_code: it.hsn_code ? it.hsn_code.trim() : null,
+                    uom: it.uom || 'PCS',
+                    unit_rate: Number(it.unit_rate) || 0,
+                    gst_rate: Number(it.gst_rate) || 0,
+                    is_active: true,
+                  },
+                ])
+                .select('id')
+                .single();
+
+              if (!insertItemErr && insertedItem?.id) {
+                nameToIdMap.set(key, insertedItem.id);
+                resolvedItems[idx] = {
+                  ...resolvedItems[idx],
+                  item_id: insertedItem.id,
+                };
+              } else if (insertItemErr) {
+                console.warn('Could not auto-save new item to catalog:', cleanName, insertItemErr);
+              }
+            }
+          }
+        } catch (catalogErr) {
+          console.warn('Auto-save new items to catalog failed:', catalogErr);
+        }
+      }
+
+      const itemsPayload = resolvedItems.map((it) => {
         const c = calculateItemTotals(it);
         return {
           item_id: c.item_id || null,
